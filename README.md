@@ -92,3 +92,31 @@ Each needs `DATABASE_URL` set in the Render dashboard. Free services sleep after
 ```sh
 load/run.sh http://localhost:4000 50 100 200
 ```
+
+### Local results
+
+Before and after, with the app container capped at 0.25 CPU and 512 MB, 1,000 seeded releases, a short warm-up, then 30 seconds measured at full load. k6, the app and Postgres shared one laptop.
+
+| Version | Users | Requests/s | Median | p95 | Failed | |
+| --- | --- | --- | --- | --- | --- | --- |
+| Baseline | 350 | 346 | 2 ms | 145 ms | 0% | Healthy |
+| Baseline | 400 | 207 | 876 ms | 2,886 ms | 0% | **Broken** |
+| Baseline | 500 | 206 | 1,620 ms | 2,572 ms | 0% | **Broken** |
+| Optimized | 2,500 | 2,248 | 1 ms | 556 ms | 0% | Healthy |
+| Optimized | 3,000 | 2,164 | 417 ms | 766 ms | 0% | Healthy |
+| Optimized | 4,000 | 2,214 | 847 ms | 1,253 ms | 0.27% | **Broken** |
+
+From 350 to 3,000 healthy users, about 8.5 times more on the same hardware.
+
+### What was changed, and why
+
+Profiling the baseline showed that CPU was the limit, spread across GraphQL execution, Apollo, Express and the HTTP layer. The database was not, so the connection pool was left alone.
+
+1. **Apollo and Express replaced by Fastify and Mercurius**, which compiles repeated queries to JavaScript. In 12 second test runs this held 700 users and broke at 1,000.
+2. **Read responses cached in memory.** Identical reads arriving together share one database query. A save clears the lists and that one release, so users always see the latest write. Entries also expire after 5 seconds, to pick up changes made outside this server.
+
+### Limits of these numbers
+
+- Simulated users only open releases from the first page, which suits the cache. Traffic spread over many releases would gain less.
+- The cache lives in one process. Running several instances would need a shared cache such as Redis, or accepting data up to 5 seconds old.
+- Past the limit, requests queue and eventually time out. Rejecting excess requests early would fail more gracefully, but would not raise the number of users served.
