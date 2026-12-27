@@ -74,7 +74,7 @@ A partial index on `(release_date DESC, id DESC) WHERE deleted_at IS NULL` serve
 - **Soft delete.** Deleted releases vanish from the app and the API, but the row is kept.
 - **One container serves the UI and the API.** One URL, no CORS, and a fixed capacity that can be load tested.
 - **No accounts.** Anyone with the link can edit, as the brief asks. The GraphQL explorer and introspection are deliberately left on.
-- **shadcn/ui and Tailwind** for the interface, and a small `fetch` wrapper instead of a GraphQL client library, since the app has only six operations.
+- **shadcn/ui and Tailwind** for the interface, **Formik** for the form and **TanStack Query** for API calls. Queries go through a small `fetch` function, since the app has only six operations. A release is always loaded fresh when opened, then not refetched while it is being edited.
 
 ## Deployment
 

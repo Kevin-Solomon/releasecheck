@@ -1,5 +1,6 @@
+import { useFormik, type FormikErrors } from "formik";
 import { Check } from "lucide-react";
-import { useEffect, useState, type FormEvent, type RefObject } from "react";
+import { useEffect, type RefObject } from "react";
 import { useBlocker } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -11,6 +12,8 @@ import { ConfirmDialog } from "./ConfirmDialog";
 import { fromLocalInput, toLocalInput } from "./dates";
 
 type Values = { name: string; date: string; additionalInfo: string; steps: Step[] };
+
+type Message = { kind: "error" | "success"; text: string };
 
 type Props = {
   initial: Values;
@@ -32,13 +35,31 @@ function diff(before: Values, after: Values): ReleaseInput {
 }
 
 export function ReleaseForm({ initial, submitLabel, allowLeave, onSubmit }: Props) {
-  const [saved, setSaved] = useState(() => toForm(initial));
-  const [values, setValues] = useState(saved);
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState<{ kind: "error" | "success"; text: string } | null>(null);
-
-  const changes = diff(saved, values);
-  const dirty = Object.keys(changes).length > 0;
+  const formik = useFormik<Values>({
+    initialValues: toForm(initial),
+    validateOnBlur: false,
+    validate: (values) => {
+      const errors: FormikErrors<Values> = {};
+      if (!values.name.trim()) errors.name = "Name is required";
+      if (!values.date) errors.date = "Date is required";
+      return errors;
+    },
+    onSubmit: async (values, { resetForm, setStatus }) => {
+      setStatus(undefined);
+      try {
+        const release = await onSubmit(diff(formik.initialValues, values));
+        resetForm({
+          values: toForm({ ...release, additionalInfo: release.additionalInfo ?? "" }),
+          status: { kind: "success", text: "Saved" },
+        });
+      } catch (cause) {
+        setStatus({ kind: "error", text: (cause as Error).message });
+      }
+    },
+  });
+  const { values, errors, submitCount, isSubmitting: busy } = formik;
+  const message: Message | undefined = formik.status;
+  const dirty = Object.keys(diff(formik.initialValues, values)).length > 0;
   const blocker = useBlocker(() => dirty && !allowLeave.current);
 
   useEffect(() => {
@@ -48,34 +69,8 @@ export function ReleaseForm({ initial, submitLabel, allowLeave, onSubmit }: Prop
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
-  function edit(patch: Partial<Values>) {
-    setMessage(null);
-    setValues((previous) => ({ ...previous, ...patch }));
-  }
-
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    if (!values.name.trim()) {
-      setMessage({ kind: "error", text: "Name is required" });
-      return;
-    }
-    setBusy(true);
-    setMessage(null);
-    try {
-      const release = await onSubmit(changes);
-      const next = toForm({ ...release, additionalInfo: release.additionalInfo ?? "" });
-      setSaved(next);
-      setValues(next);
-      setMessage({ kind: "success", text: "Saved" });
-    } catch (cause) {
-      setMessage({ kind: "error", text: (cause as Error).message });
-    } finally {
-      setBusy(false);
-    }
-  }
-
   return (
-    <form onSubmit={submit} className="grid gap-6 p-4 sm:p-6">
+    <form noValidate onSubmit={formik.handleSubmit} className="grid gap-6 p-4 sm:p-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-2">
           <Label htmlFor="name">Release</Label>
@@ -85,9 +80,14 @@ export function ReleaseForm({ initial, submitLabel, allowLeave, onSubmit }: Prop
             maxLength={200}
             placeholder="Version 1.0.0"
             disabled={busy}
+            aria-invalid={submitCount > 0 && !!errors.name}
+            aria-describedby="name-error"
             value={values.name}
-            onChange={(event) => edit({ name: event.target.value })}
+            onChange={formik.handleChange}
           />
+          <p id="name-error" className="text-sm text-destructive empty:hidden">
+            {submitCount > 0 && errors.name}
+          </p>
         </div>
         <div className="grid gap-2">
           <Label htmlFor="date">Date</Label>
@@ -97,22 +97,25 @@ export function ReleaseForm({ initial, submitLabel, allowLeave, onSubmit }: Prop
             required
             max="9999-12-31T23:59"
             disabled={busy}
+            aria-invalid={submitCount > 0 && !!errors.date}
+            aria-describedby="date-error"
             value={values.date}
-            onChange={(event) => edit({ date: event.target.value })}
+            onChange={formik.handleChange}
           />
+          <p id="date-error" className="text-sm text-destructive empty:hidden">
+            {submitCount > 0 && errors.date}
+          </p>
         </div>
       </div>
 
       <fieldset className="grid gap-3">
         <legend className="mb-3 text-sm font-medium">Steps</legend>
-        {values.steps.map((step) => (
+        {values.steps.map((step, index) => (
           <Label key={step.key} className="w-fit leading-normal font-normal">
             <Checkbox
               checked={step.completed}
               disabled={busy}
-              onCheckedChange={(completed) =>
-                edit({ steps: values.steps.map((other) => (other.key === step.key ? { ...other, completed } : other)) })
-              }
+              onCheckedChange={(completed) => formik.setFieldValue(`steps[${index}].completed`, completed)}
             />
             {step.label}
           </Label>
@@ -120,21 +123,21 @@ export function ReleaseForm({ initial, submitLabel, allowLeave, onSubmit }: Prop
       </fieldset>
 
       <div className="grid gap-2">
-        <Label htmlFor="info">Additional remarks / tasks</Label>
+        <Label htmlFor="additionalInfo">Additional remarks / tasks</Label>
         <Textarea
-          id="info"
+          id="additionalInfo"
           rows={7}
           maxLength={10000}
           placeholder="Please enter any other important notes for the release"
           disabled={busy}
           value={values.additionalInfo}
-          onChange={(event) => edit({ additionalInfo: event.target.value })}
+          onChange={formik.handleChange}
         />
       </div>
 
       <div className="flex items-center justify-end gap-4">
         <p role="status" className={message?.kind === "error" ? "text-sm text-destructive" : "text-sm text-emerald-700"}>
-          {message?.text}
+          {(message?.kind === "error" || !dirty) && message?.text}
         </p>
         <Button type="submit" size="lg" disabled={busy || !dirty}>
           {busy ? "Saving..." : submitLabel} <Check />

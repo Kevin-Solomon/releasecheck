@@ -33,7 +33,7 @@ async function request<T>(query: string, variables: Record<string, unknown> = {}
 
 const RELEASE_FIELDS = "id name date status additionalInfo steps { key label completed }";
 
-export async function fetchReleases(after: string | null = null): Promise<ReleasePage> {
+export async function fetchReleases(after: string | null): Promise<ReleasePage> {
   const data = await request<{ releases: ReleasePage }>(
     `query Releases($after: String) {
       releases(first: 20, after: $after) { nodes { id name date status } endCursor hasNextPage }

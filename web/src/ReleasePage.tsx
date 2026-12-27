@@ -1,26 +1,11 @@
 import { ChevronRight, Trash2 } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { Button } from "@/components/ui/button";
-import { createRelease, fetchRelease, fetchSteps, updateRelease, type Release, type StepDefinition } from "./api";
 import { DeleteDialog } from "./DeleteDialog";
+import { useCreateRelease, useRelease, useSteps, useUpdateRelease } from "./queries";
 import { ReleaseForm } from "./ReleaseForm";
 import { StatusBadge } from "./StatusBadge";
-
-function useLoad<T>(load: () => Promise<T>, key: string) {
-  const [state, setState] = useState<{ data?: T; error?: string }>({});
-  useEffect(() => {
-    let current = true;
-    setState({});
-    load()
-      .then((data) => current && setState({ data }))
-      .catch((cause: Error) => current && setState({ error: cause.message }));
-    return () => {
-      current = false;
-    };
-  }, [key]);
-  return { ...state, setData: (data: T) => setState({ data }) };
-}
 
 function Toolbar({ title, children }: { title: string; children?: ReactNode }) {
   return (
@@ -44,12 +29,13 @@ const Message = ({ children }: { children: ReactNode }) => (
 export function NewReleasePage() {
   const navigate = useNavigate();
   const allowLeave = useRef(false);
-  const { data: steps, error } = useLoad<StepDefinition[]>(fetchSteps, "steps");
+  const { data: steps, error } = useSteps();
+  const { mutateAsync: createRelease } = useCreateRelease();
 
   return (
     <>
       <Toolbar title="New release" />
-      {error && <Message>{error}</Message>}
+      {error && <Message>{error.message}</Message>}
       {!steps && !error && <Message>Loading...</Message>}
       {steps && (
         <ReleaseForm
@@ -72,7 +58,8 @@ export function ReleasePage() {
   const { id = "" } = useParams();
   const navigate = useNavigate();
   const allowLeave = useRef(false);
-  const { data: release, error, setData } = useLoad<Release | null>(() => fetchRelease(id), id);
+  const { data: release, error } = useRelease(id);
+  const { mutateAsync: updateRelease } = useUpdateRelease(id);
   const [deleting, setDeleting] = useState(false);
 
   return (
@@ -87,19 +74,16 @@ export function ReleasePage() {
           </div>
         )}
       </Toolbar>
-      {error && <Message>{error}</Message>}
+      {error && <Message>{error.message}</Message>}
       {release === undefined && !error && <Message>Loading...</Message>}
       {release === null && <Message>This release doesn't exist or has been deleted.</Message>}
       {release && (
         <ReleaseForm
+          key={release.id}
           initial={{ ...release, additionalInfo: release.additionalInfo ?? "" }}
           submitLabel="Save"
           allowLeave={allowLeave}
-          onSubmit={async (changes) => {
-            const updated = await updateRelease(release.id, changes);
-            setData(updated);
-            return updated;
-          }}
+          onSubmit={(changes) => updateRelease(changes)}
         />
       )}
       <DeleteDialog
