@@ -1,4 +1,5 @@
 import { GraphQLScalarType, Kind } from "graphql";
+import type { ResponseCache } from "./cache.ts";
 import { badInput } from "./errors.ts";
 import type { ReleaseInput, ReleaseStore } from "./releases.ts";
 import { STEPS } from "./steps.ts";
@@ -95,18 +96,39 @@ const DateTime = new GraphQLScalarType({
   parseLiteral: (node) => parseDateTime(node.kind === Kind.STRING ? node.value : null),
 });
 
-export function createResolvers(store: ReleaseStore) {
+type Context = { tags?: Set<string> };
+
+const LIST = "list";
+
+export function createResolvers(store: ReleaseStore, cache: ResponseCache) {
+  // Cleared even when the write fails, since a lost connection doesn't prove nothing was saved.
+  const write = async <T>(run: () => Promise<T>, ...tags: string[]): Promise<T> => {
+    try {
+      return await run();
+    } finally {
+      cache.invalidate(...tags);
+    }
+  };
+
   return {
     DateTime,
     Query: {
-      releases: (_: unknown, args: { first: number; after?: string | null }) => store.list(args.first, args.after),
-      release: (_: unknown, args: { id: string }) => store.get(args.id),
+      releases: (_: unknown, args: { first: number; after?: string | null }, context: Context) => {
+        context.tags?.add(LIST);
+        return store.list(args.first, args.after);
+      },
+      release: (_: unknown, args: { id: string }, context: Context) => {
+        context.tags?.add(args.id.toLowerCase());
+        return store.get(args.id);
+      },
       steps: () => STEPS,
     },
     Mutation: {
-      createRelease: (_: unknown, args: { input: ReleaseInput }) => store.create(args.input),
-      updateRelease: (_: unknown, args: { id: string; input: ReleaseInput }) => store.update(args.id, args.input),
-      deleteRelease: (_: unknown, args: { id: string }) => store.delete(args.id),
+      createRelease: (_: unknown, args: { input: ReleaseInput }) => write(() => store.create(args.input), LIST),
+      updateRelease: (_: unknown, args: { id: string; input: ReleaseInput }) =>
+        write(() => store.update(args.id, args.input), LIST, args.id.toLowerCase()),
+      deleteRelease: (_: unknown, args: { id: string }) =>
+        write(() => store.delete(args.id), LIST, args.id.toLowerCase()),
     },
   };
 }

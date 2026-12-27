@@ -126,6 +126,19 @@ test("a deleted release disappears but its row is kept", async () => {
   assert.ok(rows[0].deleted_at);
 });
 
+test("reads always reflect the latest write", async () => {
+  const names = async () => (await list(10)).data.releases.nodes.map((node: any) => node.name);
+  const open = async (id: string) =>
+    (await gql("query ($id: ID!) { release(id: $id) { name } }", { id })).data.release?.name;
+  assert.deepEqual(await names(), []);
+  const { id } = await create({ name: "First" });
+  assert.deepEqual([await names(), await open(id)], [["First"], "First"]);
+  await update(id, { name: "Second" });
+  assert.deepEqual([await names(), await open(id)], [["Second"], "Second"]);
+  await gql("mutation ($id: ID!) { deleteRelease(id: $id) }", { id });
+  assert.deepEqual([await names(), await open(id)], [[], undefined]);
+});
+
 test("rejects bad input", async () => {
   const mutation = `mutation ($input: CreateReleaseInput!) { createRelease(input: $input) { id } }`;
   const date = "2026-12-27T10:00:00Z";
@@ -142,7 +155,7 @@ test("rejects bad input", async () => {
 test("hides the details of database failures", async () => {
   await db.query("ALTER TABLE releases RENAME TO releases_hidden");
   try {
-    const { errors } = await list(10);
+    const { errors } = await list(99);
     assert.deepEqual(errors, [{ message: "Something went wrong", extensions: { code: "INTERNAL_SERVER_ERROR" } }]);
   } finally {
     await db.query("ALTER TABLE releases_hidden RENAME TO releases");
