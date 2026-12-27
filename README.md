@@ -1,5 +1,7 @@
 # ReleaseCheck
 
+**Live app:** https://releasecheck-ashy.vercel.app (GraphQL explorer at [/graphiql](https://releasecheck-ashy.vercel.app/graphiql))
+
 A single-page release checklist tool. React on the front, a GraphQL API on Node behind it, and Postgres for storage. Domain terms are defined in [GLOSSARY.md](GLOSSARY.md).
 
 ## Run it locally
@@ -78,7 +80,7 @@ A partial index on `(release_date DESC, id DESC) WHERE deleted_at IS NULL` serve
 
 ## Deployment
 
-The app runs on Vercel as a container built from the [Dockerfile](Dockerfile), with [vercel.json](vercel.json) for settings and a Supabase Postgres database. Pushing to `main` deploys it. These environment variables are set in the Vercel project:
+The app runs on Vercel as a container built from the [Dockerfile](Dockerfile), with [vercel.json](vercel.json) for settings and a Supabase Postgres database. Both run in Tokyo. `npx vercel deploy --prod` deploys it. These environment variables are set in the Vercel project:
 
 | Variable | Value |
 | --- | --- |
