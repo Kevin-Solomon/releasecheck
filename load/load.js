@@ -10,6 +10,7 @@ const HOLD = Number(__ENV.HOLD || 30);
 
 const failed = new Rate("failed");
 const latency = new Trend("latency", true);
+const byOperation = Object.fromEntries(["list", "open", "save"].map((name) => [name, new Trend(`latency_${name}`, true)]));
 
 export const options = {
   scenarios: {
@@ -51,13 +52,16 @@ function gql(name, query, variables) {
   if (exec.instance.currentTestRunDuration > RAMP * 1000) {
     failed.add(data === null);
     latency.add(response.timings.duration);
+    byOperation[name].add(response.timings.duration);
   }
   check(data, { "answered without errors": (value) => value !== null });
   return data;
 }
 
 const pick = (items) => items[Math.floor(Math.random() * items.length)];
-const think = () => sleep(0.5 + Math.random());
+// THINK=0 removes the pauses, to measure raw throughput instead of realistic users.
+const THINK = Number(__ENV.THINK || 1);
+const think = () => THINK && sleep(THINK * (0.5 + Math.random()));
 
 export default function () {
   const list = gql("list", LIST, {});
@@ -75,19 +79,26 @@ export default function () {
 }
 
 export function handleSummary({ metrics }) {
-  const ms = (value) => (value === undefined ? "n/a" : `${Math.round(value)} ms`);
+  const ms = (value) => (value === undefined ? "n/a" : `${value.toFixed(value < 10 ? 1 : 0)} ms`);
   const values = metrics.latency ? metrics.latency.values : {};
   const failures = metrics.failed ? metrics.failed.values : { rate: 1, passes: 0, fails: 0 };
   const total = failures.passes + failures.fails;
   const healthy = values["p(95)"] < 1000 && failures.rate < 0.01;
+  const detail = (name) => {
+    const found = metrics[`latency_${name}`] ? metrics[`latency_${name}`].values : {};
+    return ["med", "p(95)", "p(99)"]
+      .map((stat) => `${name}_${stat === "med" ? "p50" : stat.replace(/[()]/g, "")}=${ms(found[stat])}`)
+      .join("  ");
+  };
   const line = [
     `users=${VUS}`,
     `rps=${(total / HOLD).toFixed(0)}`,
-    `median=${ms(values.med)}`,
+    `p50=${ms(values.med)}`,
     `p95=${ms(values["p(95)"])}`,
     `p99=${ms(values["p(99)"])}`,
     `failed=${(failures.rate * 100).toFixed(2)}%`,
     healthy ? "HEALTHY" : "BROKEN",
+    ...(__ENV.DETAIL === "1" ? ["list", "open", "save"].map(detail) : []),
   ].join("  ");
   return { stdout: `${line}\n` };
 }

@@ -87,33 +87,63 @@ Each needs `DATABASE_URL` set in the Render dashboard. Free services sleep after
 
 ## Load testing
 
-[load/load.js](load/load.js) simulates users with k6. Each one loads the list, opens a release, and in 3 of 10 loops saves a step, pausing 0.5 to 1.5 seconds between actions. Numbers are taken after the ramp-up. A run counts as **broken** when p95 latency reaches 1 second or 1% of requests fail.
+[load/load.js](load/load.js) simulates users with k6. Each one loads the list, opens a release, and in 3 of 10 loops saves a step, pausing 0.5 to 1.5 seconds between actions. Numbers are taken after the ramp-up. A run counts as **broken** when p95 latency reaches 1 second or 1% of requests fail. Requests are given up on after 10 seconds, so 10 s in the results means a timeout.
 
-```sh
-load/run.sh http://localhost:4000 50 100 200
-```
+### Run it yourself
 
-### Local results
+Only Docker, Node and git are needed.
 
-Before and after, with the app container capped at 0.25 CPU and 512 MB, 1,000 seeded releases, a short warm-up, then 30 seconds measured at full load. k6, the app and Postgres shared one laptop.
+| Command | What it does |
+| --- | --- |
+| `load/demo.sh` | Starts the first and the optimized version side by side on ports 4001 and 4002 |
+| `load/run.sh <url> 500 1000` | Tests any running copy at each number of users |
+| `LIVE=1 load/run.sh <url> 1000` | The same, with live graphs at http://localhost:5665 |
+| `load/compare.sh` | Caching before and after, redraws `load/latency.svg` |
+| `load/compare-index.sh` | Index before and after on 1 million rows, redraws `load/index.svg` |
+| `load/compare-hardware.sh` | Both versions on 0.25 to 2 CPUs, redraws `load/hardware.svg` |
 
-| Version | Users | Requests/s | Median | p95 | Failed | |
-| --- | --- | --- | --- | --- | --- | --- |
-| Baseline | 350 | 346 | 2 ms | 145 ms | 0% | Healthy |
-| Baseline | 400 | 207 | 876 ms | 2,886 ms | 0% | **Broken** |
-| Baseline | 500 | 206 | 1,620 ms | 2,572 ms | 0% | **Broken** |
-| Optimized | 2,500 | 2,248 | 1 ms | 556 ms | 0% | Healthy |
-| Optimized | 3,000 | 2,164 | 417 ms | 766 ms | 0% | Healthy |
-| Optimized | 4,000 | 2,214 | 847 ms | 1,253 ms | 0.27% | **Broken** |
+All results below are from one laptop that also ran k6 and Postgres. The app was capped at 0.25 CPU and 512 MB unless stated. The raw numbers are in the CSV files in [load](load).
 
-From 350 to 3,000 healthy users, about 8.5 times more on the same hardware.
+### Result: from 350 to 3,000 users on the same hardware
+
+| Version | Users | Requests/s | p50 | p95 | p99 | Failed | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Baseline | 350 | 346 | 2 ms | 145 ms | 193 ms | 0% | Healthy |
+| Baseline | 400 | 207 | 876 ms | 2,886 ms | 4,023 ms | 0% | **Broken** |
+| Baseline | 1,000 | 265 | 2,877 ms | 10 s | 10 s | 19.63% | **Broken** |
+| Optimized | 3,000 | 2,164 | 417 ms | 766 ms | 1,190 ms | 0% | Healthy |
+| Optimized | 4,000 | 2,214 | 847 ms | 1,253 ms | 5,065 ms | 0.27% | **Broken** |
+
+The 1,000 user row was measured for 15 seconds, the others for 30.
 
 ### What was changed, and why
 
 Profiling the baseline showed that CPU was the limit, spread across GraphQL execution, Apollo, Express and the HTTP layer. The database was not, so the connection pool was left alone.
 
-1. **Apollo and Express replaced by Fastify and Mercurius**, which compiles repeated queries to JavaScript. In 12 second test runs this held 700 users and broke at 1,000.
+1. **Apollo and Express replaced by Fastify and Mercurius**, which compiles repeated queries to JavaScript.
 2. **Read responses cached in memory.** Identical reads arriving together share one database query. A save clears the lists and that one release, so users always see the latest write. Entries also expire after 5 seconds, to pick up changes made outside this server.
+
+![Users handled and latency for each version](load/latency.svg)
+
+This comparison uses wider steps between loads, so it shows the baseline at 250 users: it passed there and broke at the next step, 500.
+
+### Experiment: the list index
+
+The index has been there since the baseline, so it is not part of the gain above. To see what it is worth, this test uses 1 million releases, no cache and a database capped at 1 CPU.
+
+Without it, Postgres reads the whole table to find the newest 20 releases: about 305 ms per query, and the app fails at 10 users. With it, the same query takes about 0.02 ms and the app handles 250 users. Query plans are in [load/index-explain.txt](load/index-explain.txt).
+
+![Effect of the index](load/index.svg)
+
+### Experiment: better code or a bigger server?
+
+Here 200 users send requests without pausing, to find the most each version can serve as it gets more CPU.
+
+![Requests per second by CPU](load/hardware.svg)
+
+The optimized version on half a CPU serves about as much as the baseline on two. Going from one CPU to two adds 30% to the optimized version and 71% to the baseline, not 100%, because Node runs JavaScript on one core and only helper work such as garbage collection uses the second. Going further would take several processes and a shared cache.
+
+These figures shouldn't be compared with the user counts above: the workload is different, and runs on the smallest CPUs were still warming up.
 
 ### Limits of these numbers
 

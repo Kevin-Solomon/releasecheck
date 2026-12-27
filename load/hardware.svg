@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-label="Requests per second by CPU size, before and after optimization" font-family="system-ui, sans-serif" font-size="12"><rect width="760" height="420" fill="#ffffff"/>
+<text x="24" y="36" fill="#191919" font-size="18" font-weight="600">Better code or a bigger server?</text>
+<text x="24" y="56" fill="#666666">Most requests per second the app could serve. Average of the runs, higher is better.</text>
+<rect x="24" y="72" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="42" y="82" fill="#191919">Apollo + Express</text>
+<rect x="184" y="72" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="202" y="82" fill="#191919">Fastify with cache</text>
+<path d="M42,350v-1.7922966898242754q0,-4 4,-4h62q4,0 4,4v1.7922966898242754z" fill="#00b894"><title>Apollo + Express, 0.25 CPU: 247 requests/s</title></path>
+<text x="77" y="336.2077033101757" fill="#191919" font-weight="600" text-anchor="middle">247</text>
+<path d="M114,350v-14.281569268492031q0,-4 4,-4h62q4,0 4,4v14.281569268492031z" fill="#257de0"><title>Fastify with cache, 0.25 CPU: 778 requests/s</title></path>
+<text x="149" y="323.71843073150796" fill="#191919" font-weight="600" text-anchor="middle">778</text>
+<text x="113" y="370" fill="#191919" text-anchor="middle">0.25 CPU</text>
+<path d="M220,350v-8.61851246424193q0,-4 4,-4h62q4,0 4,4v8.61851246424193z" fill="#00b894"><title>Apollo + Express, 0.5 CPU: 537 requests/s</title></path>
+<text x="255" y="329.3814875357581" fill="#191919" font-weight="600" text-anchor="middle">537</text>
+<path d="M292,350v-62.15907233346955q0,-4 4,-4h62q4,0 4,4v62.15907233346955z" fill="#257de0"><title>Fastify with cache, 0.5 CPU: 2816 requests/s</title></path>
+<text x="327" y="275.84092766653043" fill="#191919" font-weight="600" text-anchor="middle">2,816</text>
+<text x="291" y="370" fill="#191919" text-anchor="middle">0.5 CPU</text>
+<path d="M398,350v-31.611463015937886q0,-4 4,-4h62q4,0 4,4v31.611463015937886z" fill="#00b894"><title>Apollo + Express, 1 CPU: 1516 requests/s</title></path>
+<text x="433" y="306.3885369840621" fill="#191919" font-weight="600" text-anchor="middle">1,516</text>
+<path d="M470,350v-172.47118921127912q0,-4 4,-4h62q4,0 4,4v172.47118921127912z" fill="#257de0"><title>Fastify with cache, 1 CPU: 7510 requests/s</title></path>
+<text x="505" y="165.52881078872088" fill="#191919" font-weight="600" text-anchor="middle">7,510</text>
+<text x="469" y="370" fill="#191919" text-anchor="middle">1 CPU</text>
+<path d="M576,350v-56.9189824274622q0,-4 4,-4h62q4,0 4,4v56.9189824274622z" fill="#00b894"><title>Apollo + Express, 2 CPU: 2593 requests/s</title></path>
+<text x="611" y="281.0810175725378" fill="#191919" font-weight="600" text-anchor="middle">2,593</text>
+<path d="M648,350v-226q0,-4 4,-4h62q4,0 4,4v226z" fill="#257de0"><title>Fastify with cache, 2 CPU: 9788 requests/s</title></path>
+<text x="683" y="112" fill="#191919" font-weight="600" text-anchor="middle">9,788</text>
+<text x="647" y="370" fill="#191919" text-anchor="middle">2 CPU</text>
+<line x1="24" y1="350" x2="736" y2="350" stroke="#b0b0b0"/>
+</svg>

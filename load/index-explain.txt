@@ -1,0 +1,28 @@
+== noindex ==
+Limit  (cost=32794.69..32797.14 rows=21 width=96) (actual time=302.058..304.592 rows=21 loops=1)
+  Buffers: shared hit=9200 read=7284
+  ->  Gather Merge  (cost=32794.69..130023.78 rows=833334 width=96) (actual time=302.050..304.580 rows=21 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=9200 read=7284
+        ->  Sort  (cost=31794.67..32836.34 rows=416667 width=96) (actual time=300.260..300.261 rows=21 loops=3)
+              Sort Key: release_date DESC, id DESC
+              Sort Method: top-N heapsort  Memory: 27kB
+              Buffers: shared hit=9200 read=7284
+              Worker 0:  Sort Method: top-N heapsort  Memory: 27kB
+              Worker 1:  Sort Method: top-N heapsort  Memory: 27kB
+              ->  Parallel Seq Scan on releases  (cost=0.00..20560.67 rows=416667 width=96) (actual time=0.015..240.646 rows=333333 loops=3)
+                    Filter: (deleted_at IS NULL)
+                    Buffers: shared hit=9110 read=7284
+Planning Time: 0.073 ms
+Execution Time: 304.631 ms
+
+== index ==
+Limit  (cost=0.42..1.95 rows=21 width=96) (actual time=0.011..0.014 rows=21 loops=1)
+  Buffers: shared hit=6
+  ->  Index Scan using releases_active_by_date_idx on releases  (cost=0.42..72701.24 rows=1000000 width=96) (actual time=0.010..0.013 rows=21 loops=1)
+        Buffers: shared hit=6
+Planning Time: 0.025 ms
+Execution Time: 0.023 ms
+
+Table: 128 MB, list index: 39 MB

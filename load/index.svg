@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 900" role="img" aria-label="Load test results: users handled, latency against users, and latency with and without caching" font-family="system-ui, sans-serif" font-size="12"><rect width="1080" height="900" fill="#ffffff"/>
+<text x="24" y="36" fill="#191919" font-size="18" font-weight="600">Users handled</text>
+<text x="24" y="56" fill="#666666" >Highest load tested where p95 stayed under 1 second and under 1% of requests failed, in every run</text>
+<text x="24" y="92" fill="#191919" >No index</text>
+<rect x="180" y="76" width="2" height="24" rx="4" fill="#f47230"/>
+<text x="188" y="93" fill="#191919" font-weight="600">under 10</text>
+<text x="24" y="126" fill="#191919" >With index</text>
+<rect x="180" y="110" width="760" height="24" rx="4" fill="#257de0"/>
+<text x="948" y="127" fill="#191919" font-weight="600">250</text>
+<text x="24" y="216" fill="#191919" font-size="18" font-weight="600">Latency vs users</text>
+<text x="24" y="236" fill="#666666" >Log scale: each gridline is 10 times slower than the one below. Dots are single runs, lines join their averages.</text>
+<line x1="24" y1="258" x2="44" y2="258" stroke="#f47230" stroke-width="2"/>
+<circle cx="34" cy="258" r="4" fill="#f47230"/>
+<text x="51" y="262" fill="#191919" >No index</text>
+<line x1="134" y1="258" x2="154" y2="258" stroke="#257de0" stroke-width="2"/>
+<circle cx="144" cy="258" r="4" fill="#257de0"/>
+<text x="161" y="262" fill="#191919" >With index</text>
+<text x="70" y="290" fill="#666666"><tspan fill="#191919" font-weight="600" font-size="14">p50</tspan>  half of requests are faster</text>
+<line x1="70" y1="540" x2="370" y2="540" stroke="#e4e4e4" />
+<text x="62" y="544" fill="#666666" text-anchor="end">0.1 ms</text>
+<line x1="70" y1="494.7257796699302" x2="370" y2="494.7257796699302" stroke="#e4e4e4" />
+<text x="62" y="498.7257796699302" fill="#666666" text-anchor="end">1 ms</text>
+<line x1="70" y1="449.4515593398604" x2="370" y2="449.4515593398604" stroke="#e4e4e4" />
+<text x="62" y="453.4515593398604" fill="#666666" text-anchor="end">10 ms</text>
+<line x1="70" y1="404.17733900979067" x2="370" y2="404.17733900979067" stroke="#e4e4e4" />
+<text x="62" y="408.17733900979067" fill="#666666" text-anchor="end">100 ms</text>
+<line x1="70" y1="358.9031186797208" x2="370" y2="358.9031186797208" stroke="#e4e4e4" />
+<text x="62" y="362.9031186797208" fill="#666666" text-anchor="end">1 s</text>
+<line x1="70" y1="313.628898349651" x2="370" y2="313.628898349651" stroke="#e4e4e4" />
+<text x="62" y="317.628898349651" fill="#666666" text-anchor="end">10 s</text>
+<text x="76" y="558" fill="#666666" text-anchor="middle">10</text>
+<text x="130" y="558" fill="#666666" text-anchor="middle">100</text>
+<text x="220" y="558" fill="#666666" text-anchor="middle">250</text>
+<text x="370" y="558" fill="#666666" text-anchor="middle">500</text>
+<path d="M76.0,318.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="76.0" cy="316.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>No index, 10 users: p50 8.8 s</title></circle>
+<circle cx="76.0" cy="320.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>No index, 10 users: p50 7.0 s</title></circle>
+<path d="M76.0,469.8L85.0,473.5L100.0,477.1L130.0,484.3L220.0,504.8L370.0,508.4" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="76.0" cy="469.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 10 users: p50 3.6 ms</title></circle>
+<circle cx="76.0" cy="470.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 10 users: p50 3.5 ms</title></circle>
+<circle cx="85.0" cy="473.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 25 users: p50 2.9 ms</title></circle>
+<circle cx="85.0" cy="473.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 25 users: p50 3.0 ms</title></circle>
+<circle cx="100.0" cy="477.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 50 users: p50 2.4 ms</title></circle>
+<circle cx="100.0" cy="476.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 50 users: p50 2.5 ms</title></circle>
+<circle cx="130.0" cy="484.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 100 users: p50 1.7 ms</title></circle>
+<circle cx="130.0" cy="484.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 100 users: p50 1.7 ms</title></circle>
+<circle cx="220.0" cy="504.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 250 users: p50 0.6 ms</title></circle>
+<circle cx="220.0" cy="504.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 250 users: p50 0.6 ms</title></circle>
+<circle cx="370.0" cy="508.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 500 users: p50 0.5 ms</title></circle>
+<circle cx="370.0" cy="508.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 500 users: p50 0.5 ms</title></circle>
+<text x="408" y="290" fill="#666666"><tspan fill="#191919" font-weight="600" font-size="14">p95</tspan>  95 of 100 are faster (dashed: pass limit)</text>
+<line x1="408" y1="540" x2="708" y2="540" stroke="#e4e4e4" />
+<line x1="408" y1="494.7257796699302" x2="708" y2="494.7257796699302" stroke="#e4e4e4" />
+<line x1="408" y1="449.4515593398604" x2="708" y2="449.4515593398604" stroke="#e4e4e4" />
+<line x1="408" y1="404.17733900979067" x2="708" y2="404.17733900979067" stroke="#e4e4e4" />
+<line x1="408" y1="358.9031186797208" x2="708" y2="358.9031186797208" stroke="#e4e4e4" />
+<line x1="408" y1="313.628898349651" x2="708" y2="313.628898349651" stroke="#e4e4e4" />
+<line x1="408" y1="358.9031186797208" x2="708" y2="358.9031186797208" stroke="#191919" stroke-dasharray="5 4"/>
+<text x="414" y="558" fill="#666666" text-anchor="middle">10</text>
+<text x="468" y="558" fill="#666666" text-anchor="middle">100</text>
+<text x="558" y="558" fill="#666666" text-anchor="middle">250</text>
+<text x="708" y="558" fill="#666666" text-anchor="middle">500</text>
+<path d="M414.0,313.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="414.0" cy="313.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>No index, 10 users: p95 10.0 s</title></circle>
+<circle cx="414.0" cy="313.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>No index, 10 users: p95 10.0 s</title></circle>
+<path d="M414.0,463.7L423.0,466.0L438.0,469.5L468.0,470.1L558.0,474.5L708.0,347.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="414.0" cy="463.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 10 users: p95 4.8 ms</title></circle>
+<circle cx="414.0" cy="463.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 10 users: p95 4.9 ms</title></circle>
+<circle cx="423.0" cy="466.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 25 users: p95 4.3 ms</title></circle>
+<circle cx="423.0" cy="466.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 25 users: p95 4.3 ms</title></circle>
+<circle cx="438.0" cy="470.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 50 users: p95 3.5 ms</title></circle>
+<circle cx="438.0" cy="469.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 50 users: p95 3.7 ms</title></circle>
+<circle cx="468.0" cy="470.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 100 users: p95 3.5 ms</title></circle>
+<circle cx="468.0" cy="470.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 100 users: p95 3.5 ms</title></circle>
+<circle cx="558.0" cy="473.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 250 users: p95 2.9 ms</title></circle>
+<circle cx="558.0" cy="475.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 250 users: p95 2.7 ms</title></circle>
+<circle cx="708.0" cy="340.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 500 users: p95 2.5 s</title></circle>
+<circle cx="708.0" cy="357.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 500 users: p95 1.1 s</title></circle>
+<text x="746" y="290" fill="#666666"><tspan fill="#191919" font-weight="600" font-size="14">p99</tspan>  99 of 100 are faster</text>
+<line x1="746" y1="540" x2="1046" y2="540" stroke="#e4e4e4" />
+<line x1="746" y1="494.7257796699302" x2="1046" y2="494.7257796699302" stroke="#e4e4e4" />
+<line x1="746" y1="449.4515593398604" x2="1046" y2="449.4515593398604" stroke="#e4e4e4" />
+<line x1="746" y1="404.17733900979067" x2="1046" y2="404.17733900979067" stroke="#e4e4e4" />
+<line x1="746" y1="358.9031186797208" x2="1046" y2="358.9031186797208" stroke="#e4e4e4" />
+<line x1="746" y1="313.628898349651" x2="1046" y2="313.628898349651" stroke="#e4e4e4" />
+<text x="752" y="558" fill="#666666" text-anchor="middle">10</text>
+<text x="806" y="558" fill="#666666" text-anchor="middle">100</text>
+<text x="896" y="558" fill="#666666" text-anchor="middle">250</text>
+<text x="1046" y="558" fill="#666666" text-anchor="middle">500</text>
+<path d="M752.0,313.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="752.0" cy="313.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>No index, 10 users: p99 10.0 s</title></circle>
+<circle cx="752.0" cy="313.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>No index, 10 users: p99 10.0 s</title></circle>
+<path d="M752.0,459.5L761.0,448.3L776.0,464.9L806.0,466.7L896.0,412.6L1046.0,344.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="752.0" cy="457.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 10 users: p99 6.5 ms</title></circle>
+<circle cx="752.0" cy="461.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 10 users: p99 5.5 ms</title></circle>
+<circle cx="761.0" cy="440.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 25 users: p99 16 ms</title></circle>
+<circle cx="761.0" cy="462.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 25 users: p99 5.2 ms</title></circle>
+<circle cx="776.0" cy="467.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 50 users: p99 4.0 ms</title></circle>
+<circle cx="776.0" cy="462.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 50 users: p99 5.1 ms</title></circle>
+<circle cx="806.0" cy="467.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 100 users: p99 4.0 ms</title></circle>
+<circle cx="806.0" cy="466.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 100 users: p99 4.3 ms</title></circle>
+<circle cx="896.0" cy="406.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 250 users: p99 87 ms</title></circle>
+<circle cx="896.0" cy="420.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 250 users: p99 43 ms</title></circle>
+<circle cx="1046.0" cy="338.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 500 users: p99 2.8 s</title></circle>
+<circle cx="1046.0" cy="354.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>With index, 500 users: p99 1.3 s</title></circle>
+<text x="558" y="580" fill="#666666" text-anchor="middle">Simultaneous users</text>
+<text x="24" y="626" fill="#191919" font-size="18" font-weight="600">What the index changed at 10 users</text>
+<text x="24" y="646" fill="#666666" >Same code and hardware, same load, average of the runs. The only difference is the index.</text>
+<path d="M130,850v-114.19727040943857q0,-4 4,-4h82q4,0 4,4v114.19727040943857z" fill="#f47230"><title>No index: p50 7.9 s</title></path>
+<text x="175" y="723.8027295905614" fill="#191919" font-weight="600" text-anchor="middle">7.9 s</text>
+<text x="175" y="867" fill="#666666" text-anchor="middle">no index</text>
+<path d="M222,850v0q0,-2 2,-2h86q2,0 2,2v0z" fill="#257de0"><title>With index: p50 3.5 ms</title></path>
+<text x="267" y="840" fill="#191919" font-weight="600" text-anchor="middle">3.5 ms</text>
+<text x="267" y="867" fill="#666666" text-anchor="middle">with index</text>
+<line x1="70" y1="850" x2="370" y2="850" stroke="#b0b0b0" />
+<text x="221" y="888" fill="#191919" font-weight="600" font-size="14" text-anchor="middle">p50</text>
+<path d="M468,850v-145.99250112483128q0,-4 4,-4h82q4,0 4,4v145.99250112483128z" fill="#f47230"><title>No index: p95 10.0 s</title></path>
+<text x="513" y="692.0074988751687" fill="#191919" font-weight="600" text-anchor="middle">10.0 s</text>
+<text x="513" y="867" fill="#666666" text-anchor="middle">no index</text>
+<path d="M560,850v0q0,-2 2,-2h86q2,0 2,2v0z" fill="#257de0"><title>With index: p95 4.8 ms</title></path>
+<text x="605" y="840" fill="#191919" font-weight="600" text-anchor="middle">4.8 ms</text>
+<text x="605" y="867" fill="#666666" text-anchor="middle">with index</text>
+<line x1="408" y1="850" x2="708" y2="850" stroke="#b0b0b0" />
+<text x="559" y="888" fill="#191919" font-weight="600" font-size="14" text-anchor="middle">p95</text>
+<path d="M806,850v-146q0,-4 4,-4h82q4,0 4,4v146z" fill="#f47230"><title>No index: p99 10.0 s</title></path>
+<text x="851" y="692" fill="#191919" font-weight="600" text-anchor="middle">10.0 s</text>
+<text x="851" y="867" fill="#666666" text-anchor="middle">no index</text>
+<path d="M898,850v0q0,-2 2,-2h86q2,0 2,2v0z" fill="#257de0"><title>With index: p99 6.0 ms</title></path>
+<text x="943" y="840" fill="#191919" font-weight="600" text-anchor="middle">6.0 ms</text>
+<text x="943" y="867" fill="#666666" text-anchor="middle">with index</text>
+<line x1="746" y1="850" x2="1046" y2="850" stroke="#b0b0b0" />
+<text x="897" y="888" fill="#191919" font-weight="600" font-size="14" text-anchor="middle">p99</text>
+</svg>

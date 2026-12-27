@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 900" role="img" aria-label="Load test results: users handled, latency against users, and latency with and without caching" font-family="system-ui, sans-serif" font-size="12"><rect width="1080" height="900" fill="#ffffff"/>
+<text x="24" y="36" fill="#191919" font-size="18" font-weight="600">Users handled</text>
+<text x="24" y="56" fill="#666666" >Highest load tested where p95 stayed under 1 second and under 1% of requests failed, in every run</text>
+<text x="24" y="92" fill="#191919" >Apollo + Express</text>
+<rect x="180" y="76" width="63.33333333333333" height="24" rx="4" fill="#00b894"/>
+<text x="251.33333333333331" y="93" fill="#191919" font-weight="600">250</text>
+<text x="24" y="126" fill="#191919" >Fastify, no cache</text>
+<rect x="180" y="110" width="126.66666666666666" height="24" rx="4" fill="#f47230"/>
+<text x="314.66666666666663" y="127" fill="#191919" font-weight="600">500</text>
+<text x="24" y="160" fill="#191919" >Fastify with cache</text>
+<rect x="180" y="144" width="760" height="24" rx="4" fill="#257de0"/>
+<text x="948" y="161" fill="#191919" font-weight="600">3,000</text>
+<text x="24" y="216" fill="#191919" font-size="18" font-weight="600">Latency vs users</text>
+<text x="24" y="236" fill="#666666" >Log scale: each gridline is 10 times slower than the one below. Dots are single runs, lines join their averages.</text>
+<line x1="24" y1="258" x2="44" y2="258" stroke="#00b894" stroke-width="2"/>
+<circle cx="34" cy="258" r="4" fill="#00b894"/>
+<text x="51" y="262" fill="#191919" >Apollo + Express</text>
+<line x1="190" y1="258" x2="210" y2="258" stroke="#f47230" stroke-width="2"/>
+<circle cx="200" cy="258" r="4" fill="#f47230"/>
+<text x="217" y="262" fill="#191919" >Fastify, no cache</text>
+<line x1="363" y1="258" x2="383" y2="258" stroke="#257de0" stroke-width="2"/>
+<circle cx="373" cy="258" r="4" fill="#257de0"/>
+<text x="390" y="262" fill="#191919" >Fastify with cache</text>
+<text x="70" y="290" fill="#666666"><tspan fill="#191919" font-weight="600" font-size="14">p50</tspan>  half of requests are faster</text>
+<line x1="70" y1="540" x2="370" y2="540" stroke="#e4e4e4" />
+<text x="62" y="544" fill="#666666" text-anchor="end">0.1 ms</text>
+<line x1="70" y1="494.7257796699302" x2="370" y2="494.7257796699302" stroke="#e4e4e4" />
+<text x="62" y="498.7257796699302" fill="#666666" text-anchor="end">1 ms</text>
+<line x1="70" y1="449.4515593398604" x2="370" y2="449.4515593398604" stroke="#e4e4e4" />
+<text x="62" y="453.4515593398604" fill="#666666" text-anchor="end">10 ms</text>
+<line x1="70" y1="404.17733900979067" x2="370" y2="404.17733900979067" stroke="#e4e4e4" />
+<text x="62" y="408.17733900979067" fill="#666666" text-anchor="end">100 ms</text>
+<line x1="70" y1="358.9031186797208" x2="370" y2="358.9031186797208" stroke="#e4e4e4" />
+<text x="62" y="362.9031186797208" fill="#666666" text-anchor="end">1 s</text>
+<line x1="70" y1="313.628898349651" x2="370" y2="313.628898349651" stroke="#e4e4e4" />
+<text x="62" y="317.628898349651" fill="#666666" text-anchor="end">10 s</text>
+<text x="95" y="558" fill="#666666" text-anchor="middle">250</text>
+<text x="170" y="558" fill="#666666" text-anchor="middle">1,000</text>
+<text x="270" y="558" fill="#666666" text-anchor="middle">2,000</text>
+<text x="370" y="558" fill="#666666" text-anchor="middle">3,000</text>
+<path d="M95.0,401.4L120.0,348.9L170.0,338.1" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="95.0" cy="401.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>Apollo + Express, 250 users: p50 115 ms</title></circle>
+<circle cx="120.0" cy="348.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>Apollo + Express, 500 users: p50 1.7 s</title></circle>
+<circle cx="170.0" cy="338.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>Apollo + Express, 1000 users: p50 2.9 s</title></circle>
+<path d="M95.0,503.2L120.0,508.4L170.0,367.0L270.0,343.8L370.0,339.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="95.0" cy="501.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 250 users: p50 0.7 ms</title></circle>
+<circle cx="95.0" cy="504.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 250 users: p50 0.6 ms</title></circle>
+<circle cx="120.0" cy="508.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 500 users: p50 0.5 ms</title></circle>
+<circle cx="120.0" cy="508.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 500 users: p50 0.5 ms</title></circle>
+<circle cx="170.0" cy="368.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 1000 users: p50 620 ms</title></circle>
+<circle cx="170.0" cy="365.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 1000 users: p50 702 ms</title></circle>
+<circle cx="270.0" cy="347.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 2000 users: p50 1.8 s</title></circle>
+<circle cx="270.0" cy="340.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 2000 users: p50 2.5 s</title></circle>
+<circle cx="370.0" cy="338.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 3000 users: p50 2.8 s</title></circle>
+<circle cx="370.0" cy="340.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 3000 users: p50 2.6 s</title></circle>
+<path d="M95.0,518.4L120.0,522.0L170.0,526.4L270.0,522.0L370.0,376.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="95.0" cy="518.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 250 users: p50 0.3 ms</title></circle>
+<circle cx="95.0" cy="518.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 250 users: p50 0.3 ms</title></circle>
+<circle cx="120.0" cy="526.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 500 users: p50 0.2 ms</title></circle>
+<circle cx="120.0" cy="518.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 500 users: p50 0.3 ms</title></circle>
+<circle cx="170.0" cy="526.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 1000 users: p50 0.2 ms</title></circle>
+<circle cx="170.0" cy="526.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 1000 users: p50 0.2 ms</title></circle>
+<circle cx="270.0" cy="518.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 2000 users: p50 0.3 ms</title></circle>
+<circle cx="270.0" cy="526.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 2000 users: p50 0.2 ms</title></circle>
+<circle cx="370.0" cy="377.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 3000 users: p50 398 ms</title></circle>
+<circle cx="370.0" cy="376.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 3000 users: p50 408 ms</title></circle>
+<text x="408" y="290" fill="#666666"><tspan fill="#191919" font-weight="600" font-size="14">p95</tspan>  95 of 100 are faster (dashed: pass limit)</text>
+<line x1="408" y1="540" x2="708" y2="540" stroke="#e4e4e4" />
+<line x1="408" y1="494.7257796699302" x2="708" y2="494.7257796699302" stroke="#e4e4e4" />
+<line x1="408" y1="449.4515593398604" x2="708" y2="449.4515593398604" stroke="#e4e4e4" />
+<line x1="408" y1="404.17733900979067" x2="708" y2="404.17733900979067" stroke="#e4e4e4" />
+<line x1="408" y1="358.9031186797208" x2="708" y2="358.9031186797208" stroke="#e4e4e4" />
+<line x1="408" y1="313.628898349651" x2="708" y2="313.628898349651" stroke="#e4e4e4" />
+<line x1="408" y1="358.9031186797208" x2="708" y2="358.9031186797208" stroke="#191919" stroke-dasharray="5 4"/>
+<text x="433" y="558" fill="#666666" text-anchor="middle">250</text>
+<text x="508" y="558" fill="#666666" text-anchor="middle">1,000</text>
+<text x="608" y="558" fill="#666666" text-anchor="middle">2,000</text>
+<text x="708" y="558" fill="#666666" text-anchor="middle">3,000</text>
+<path d="M433.0,364.4L458.0,340.5L508.0,313.6" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="433.0" cy="364.4" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>Apollo + Express, 250 users: p95 755 ms</title></circle>
+<circle cx="458.0" cy="340.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>Apollo + Express, 500 users: p95 2.5 s</title></circle>
+<circle cx="508.0" cy="313.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>Apollo + Express, 1000 users: p95 10.0 s</title></circle>
+<path d="M433.0,474.8L458.0,488.8L508.0,350.9L608.0,326.6L708.0,313.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="433.0" cy="474.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 250 users: p95 2.8 ms</title></circle>
+<circle cx="433.0" cy="475.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 250 users: p95 2.7 ms</title></circle>
+<circle cx="458.0" cy="489.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 500 users: p95 1.3 ms</title></circle>
+<circle cx="458.0" cy="488.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 500 users: p95 1.4 ms</title></circle>
+<circle cx="508.0" cy="353.5" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 1000 users: p95 1.3 s</title></circle>
+<circle cx="508.0" cy="348.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 1000 users: p95 1.7 s</title></circle>
+<circle cx="608.0" cy="340.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 2000 users: p95 2.6 s</title></circle>
+<circle cx="608.0" cy="318.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 2000 users: p95 7.8 s</title></circle>
+<circle cx="708.0" cy="313.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 3000 users: p95 10.0 s</title></circle>
+<circle cx="708.0" cy="313.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 3000 users: p95 10.0 s</title></circle>
+<path d="M433.0,484.3L458.0,488.1L508.0,491.1L608.0,419.2L708.0,367.8" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="433.0" cy="485.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 250 users: p95 1.6 ms</title></circle>
+<circle cx="433.0" cy="483.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 250 users: p95 1.8 ms</title></circle>
+<circle cx="458.0" cy="488.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 500 users: p95 1.4 ms</title></circle>
+<circle cx="458.0" cy="488.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 500 users: p95 1.4 ms</title></circle>
+<circle cx="508.0" cy="491.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 1000 users: p95 1.2 ms</title></circle>
+<circle cx="508.0" cy="491.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 1000 users: p95 1.2 ms</title></circle>
+<circle cx="608.0" cy="412.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 2000 users: p95 65 ms</title></circle>
+<circle cx="608.0" cy="429.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 2000 users: p95 28 ms</title></circle>
+<circle cx="708.0" cy="367.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 3000 users: p95 636 ms</title></circle>
+<circle cx="708.0" cy="367.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 3000 users: p95 639 ms</title></circle>
+<text x="746" y="290" fill="#666666"><tspan fill="#191919" font-weight="600" font-size="14">p99</tspan>  99 of 100 are faster</text>
+<line x1="746" y1="540" x2="1046" y2="540" stroke="#e4e4e4" />
+<line x1="746" y1="494.7257796699302" x2="1046" y2="494.7257796699302" stroke="#e4e4e4" />
+<line x1="746" y1="449.4515593398604" x2="1046" y2="449.4515593398604" stroke="#e4e4e4" />
+<line x1="746" y1="404.17733900979067" x2="1046" y2="404.17733900979067" stroke="#e4e4e4" />
+<line x1="746" y1="358.9031186797208" x2="1046" y2="358.9031186797208" stroke="#e4e4e4" />
+<line x1="746" y1="313.628898349651" x2="1046" y2="313.628898349651" stroke="#e4e4e4" />
+<text x="771" y="558" fill="#666666" text-anchor="middle">250</text>
+<text x="846" y="558" fill="#666666" text-anchor="middle">1,000</text>
+<text x="946" y="558" fill="#666666" text-anchor="middle">2,000</text>
+<text x="1046" y="558" fill="#666666" text-anchor="middle">3,000</text>
+<path d="M771.0,359.8L796.0,319.1L846.0,313.6" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="771.0" cy="359.8" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>Apollo + Express, 250 users: p99 957 ms</title></circle>
+<circle cx="796.0" cy="319.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>Apollo + Express, 500 users: p99 7.6 s</title></circle>
+<circle cx="846.0" cy="313.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="1.5"><title>Apollo + Express, 1000 users: p99 10.0 s</title></circle>
+<path d="M771.0,423.7L796.0,439.3L846.0,326.5L946.0,314.6L1046.0,313.6" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="771.0" cy="415.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 250 users: p99 55 ms</title></circle>
+<circle cx="771.0" cy="436.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 250 users: p99 19 ms</title></circle>
+<circle cx="796.0" cy="475.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 500 users: p99 2.6 ms</title></circle>
+<circle cx="796.0" cy="427.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 500 users: p99 31 ms</title></circle>
+<circle cx="846.0" cy="327.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 1000 users: p99 5.0 s</title></circle>
+<circle cx="846.0" cy="325.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 1000 users: p99 5.4 s</title></circle>
+<circle cx="946.0" cy="315.7" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 2000 users: p99 9.0 s</title></circle>
+<circle cx="946.0" cy="313.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 2000 users: p99 10.0 s</title></circle>
+<circle cx="1046.0" cy="313.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 3000 users: p99 10.0 s</title></circle>
+<circle cx="1046.0" cy="313.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>Fastify, no cache, 3000 users: p99 10.0 s</title></circle>
+<path d="M771.0,469.8L796.0,438.2L846.0,475.6L946.0,399.9L1046.0,364.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="771.0" cy="471.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 250 users: p99 3.2 ms</title></circle>
+<circle cx="771.0" cy="468.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 250 users: p99 3.9 ms</title></circle>
+<circle cx="796.0" cy="426.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 500 users: p99 32 ms</title></circle>
+<circle cx="796.0" cy="470.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 500 users: p99 3.4 ms</title></circle>
+<circle cx="846.0" cy="470.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 1000 users: p99 3.5 ms</title></circle>
+<circle cx="846.0" cy="483.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 1000 users: p99 1.8 ms</title></circle>
+<circle cx="946.0" cy="393.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 2000 users: p99 173 ms</title></circle>
+<circle cx="946.0" cy="409.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 2000 users: p99 76 ms</title></circle>
+<circle cx="1046.0" cy="364.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 3000 users: p99 747 ms</title></circle>
+<circle cx="1046.0" cy="364.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>Fastify with cache, 3000 users: p99 770 ms</title></circle>
+<text x="558" y="580" fill="#666666" text-anchor="middle">Simultaneous users</text>
+<text x="24" y="626" fill="#191919" font-size="18" font-weight="600">What caching changed at 3,000 users</text>
+<text x="24" y="646" fill="#666666" >Same code and hardware, same load, average of the runs. The only difference is the cache.</text>
+<path d="M130,850v-36.63093690630937q0,-4 4,-4h82q4,0 4,4v36.63093690630937z" fill="#f47230"><title>Fastify, no cache: p50 2.7 s</title></path>
+<text x="175" y="801.3690630936907" fill="#191919" font-weight="600" text-anchor="middle">2.7 s</text>
+<text x="175" y="867" fill="#666666" text-anchor="middle">no cache</text>
+<path d="M222,850v-2.044395560443955q0,-4 4,-4h82q4,0 4,4v2.044395560443955z" fill="#257de0"><title>Fastify with cache: p50 403 ms</title></path>
+<text x="267" y="835.955604439556" fill="#191919" font-weight="600" text-anchor="middle">403 ms</text>
+<text x="267" y="867" fill="#666666" text-anchor="middle">with cache</text>
+<line x1="70" y1="850" x2="370" y2="850" stroke="#b0b0b0" />
+<text x="221" y="888" fill="#191919" font-weight="600" font-size="14" text-anchor="middle">p50</text>
+<path d="M468,850v-146q0,-4 4,-4h82q4,0 4,4v146z" fill="#f47230"><title>Fastify, no cache: p95 10.0 s</title></path>
+<text x="513" y="692" fill="#191919" font-weight="600" text-anchor="middle">10.0 s</text>
+<text x="513" y="867" fill="#666666" text-anchor="middle">no cache</text>
+<path d="M560,850v-5.561543845615438q0,-4 4,-4h82q4,0 4,4v5.561543845615438z" fill="#257de0"><title>Fastify with cache: p95 638 ms</title></path>
+<text x="605" y="832.4384561543845" fill="#191919" font-weight="600" text-anchor="middle">638 ms</text>
+<text x="605" y="867" fill="#666666" text-anchor="middle">with cache</text>
+<line x1="408" y1="850" x2="708" y2="850" stroke="#b0b0b0" />
+<text x="559" y="888" fill="#191919" font-weight="600" font-size="14" text-anchor="middle">p95</text>
+<path d="M806,850v-146q0,-4 4,-4h82q4,0 4,4v146z" fill="#f47230"><title>Fastify, no cache: p99 10.0 s</title></path>
+<text x="851" y="692" fill="#191919" font-weight="600" text-anchor="middle">10.0 s</text>
+<text x="851" y="867" fill="#666666" text-anchor="middle">no cache</text>
+<path d="M898,850v-7.376362363763622q0,-4 4,-4h82q4,0 4,4v7.376362363763622z" fill="#257de0"><title>Fastify with cache: p99 759 ms</title></path>
+<text x="943" y="830.6236376362364" fill="#191919" font-weight="600" text-anchor="middle">759 ms</text>
+<text x="943" y="867" fill="#666666" text-anchor="middle">with cache</text>
+<line x1="746" y1="850" x2="1046" y2="850" stroke="#b0b0b0" />
+<text x="897" y="888" fill="#191919" font-weight="600" font-size="14" text-anchor="middle">p99</text>
+</svg>
