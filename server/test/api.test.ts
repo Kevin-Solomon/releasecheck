@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import type { AddressInfo } from "node:net";
 import { after, before, beforeEach, test } from "node:test";
 import { createApp } from "../src/app.ts";
 import { createPool } from "../src/db.ts";
@@ -15,9 +14,8 @@ let stop: () => Promise<void>;
 before(async () => {
   await migrate(db);
   const app = await createApp(db);
-  stop = app.stop;
-  await new Promise<void>((resolve) => app.server.listen(0, resolve));
-  url = `http://localhost:${(app.server.address() as AddressInfo).port}/graphql`;
+  stop = () => app.close();
+  url = `${await app.listen({ port: 0, host: "127.0.0.1" })}/graphql`;
 });
 
 beforeEach(async () => {
@@ -135,6 +133,18 @@ test("rejects bad input", async () => {
     const { errors } = await gql(mutation, { input });
     assert.equal(errors[0].extensions.code, "BAD_USER_INPUT");
   }
+  assert.equal((await gql("{ nope }")).errors[0].extensions.code, "BAD_USER_INPUT");
+  assert.equal((await gql("{ releases {")).errors[0].extensions.code, "BAD_USER_INPUT");
   assert.equal((await list(10, "nonsense")).errors[0].extensions.code, "BAD_USER_INPUT");
   assert.equal((await list(1000)).errors[0].extensions.code, "BAD_USER_INPUT");
+});
+
+test("hides the details of database failures", async () => {
+  await db.query("ALTER TABLE releases RENAME TO releases_hidden");
+  try {
+    const { errors } = await list(10);
+    assert.deepEqual(errors, [{ message: "Something went wrong", extensions: { code: "INTERNAL_SERVER_ERROR" } }]);
+  } finally {
+    await db.query("ALTER TABLE releases_hidden RENAME TO releases");
+  }
 });
