@@ -38,6 +38,8 @@ function toClientError(error: unknown) {
 export async function createApp(db: Db): Promise<FastifyInstance> {
   const app = Fastify();
   const cache = new ResponseCache();
+  // Each process has its own cache, so hosts that run several copies must turn it off.
+  const cacheReads = process.env.RESPONSE_CACHE !== "off";
 
   async function read({ query, variables, operationName }: GraphQLBody) {
     const tags = new Set<string>();
@@ -53,6 +55,7 @@ export async function createApp(db: Db): Promise<FastifyInstance> {
   app.addHook("preHandler", async (request, reply) => {
     if (request.routeOptions.url !== "/graphql") return;
     if (request.method === "GET" && !(request.query as { query?: string }).query) return reply.redirect("/graphiql");
+    if (!cacheReads) return;
     const body = request.body as GraphQLBody | undefined;
     if (request.method !== "POST" || typeof body?.query !== "string" || body.query.includes("mutation")) return;
     const key = JSON.stringify([body.query, body.variables, body.operationName]);

@@ -72,18 +72,24 @@ A partial index on `(release_date DESC, id DESC) WHERE deleted_at IS NULL` serve
 - **Steps save with the Save button**, as in the mockup. Leaving with unsaved changes shows a warning.
 - **Cursor pagination** on date and id. Pages stay correct when releases are added, and releases sharing a date are not skipped or repeated.
 - **Soft delete.** Deleted releases vanish from the app and the API, but the row is kept.
-- **One container serves the UI and the API.** One URL, no CORS, and a fixed capacity that can be load tested.
+- **One container serves the UI and the API.** One URL and no CORS, and the same image runs locally, in the load tests and in production.
 - **No accounts.** Anyone with the link can edit, as the brief asks. The GraphQL explorer and introspection are deliberately left on.
 - **shadcn/ui and Tailwind** for the interface, **Formik** for the form and **TanStack Query** for API calls. Queries go through a small `fetch` function, since the app has only six operations. A release is always loaded fresh when opened, then not refetched while it is being edited.
 
 ## Deployment
 
-[render.yaml](render.yaml) describes two free Render services in Singapore, both using a Supabase Postgres database through its session pooler:
+The app runs on Vercel as a container built from the [Dockerfile](Dockerfile), with [vercel.json](vercel.json) for settings and a Supabase Postgres database. Pushing to `main` deploys it. These environment variables are set in the Vercel project:
 
-- `releasecheck` runs `main`
-- `releasecheck-baseline` runs the `baseline` branch, the first version kept unchanged for comparison
+| Variable | Value |
+| --- | --- |
+| `DATABASE_URL` | Supabase's transaction pooler string (port 6543), meant for hosts that open many short connections |
+| `DATABASE_SSL` | `true` |
+| `PORT` | `4000`, so Vercel knows where to send requests |
+| `RESPONSE_CACHE` | `off` |
 
-Each needs `DATABASE_URL` set in the Render dashboard. Free services sleep after 15 idle minutes, so the first request can take about a minute.
+**The in-memory cache is off on Vercel.** Vercel can run several copies of the app at once, and a save would clear the cache in only one of them, so users could briefly see old data. The hosted app is therefore the optimized server without the cache.
+
+**The load tests ran locally, not on Vercel.** Vercel [allows load testing only on Enterprise plans](https://vercel.com/docs/production-checklist#load-testing) with prior approval. It also adds capacity automatically, which would hide the breaking point.
 
 ## Load testing
 
